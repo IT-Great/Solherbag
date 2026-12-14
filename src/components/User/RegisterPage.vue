@@ -96,6 +96,24 @@
           />
         </div>
 
+        <!-- 👇 CHECKBOX AUTO-SUBSCRIBE NEWSLETTER 👇 -->
+        <div class="flex items-start gap-3 pt-2">
+          <input
+            type="checkbox"
+            id="subscribeNewsletter"
+            v-model="form.isSubscribed"
+            class="w-4 h-4 mt-0.5 text-[#0066FF] border-gray-300 rounded cursor-pointer focus:ring-[#0066FF] shrink-0"
+          />
+          <label
+            for="subscribeNewsletter"
+            class="text-xs leading-relaxed text-gray-600 cursor-pointer select-none"
+          >
+            By checking this box, you automatically subscribe to our newsletter and
+            receive the latest updates, exclusive offers, and new arrivals via email.
+          </label>
+        </div>
+        <!-- 👆 =================================== 👆 -->
+
         <div class="pt-6">
           <button
             type="submit"
@@ -148,6 +166,7 @@ const form = reactive({
   birthday: "", // 👈 TAMBAHKAN STATE INI
   password: "",
   confirmPassword: "",
+  isSubscribed: false, // 👈 Ubah ke true jika ingin tercentang otomatis secara default
 });
 
 const handleRegister = async () => {
@@ -178,6 +197,7 @@ const handleRegister = async () => {
       email: form.email,
       birthday_date: form.birthday, // 👈 KIRIM KE API
       password: form.password,
+      is_subscribed: form.isSubscribed, // 👈 KIRIM STATUS SUBSCRIBE KE API
     });
 
     Swal.fire({
