@@ -6511,12 +6511,52 @@ onUnmounted(() => {
                   </p>
                 </div> -->
 
-                <div class="flex items-start gap-2 mt-2 mb-3">
+                <!-- <div class="flex items-start gap-2 mt-2 mb-3">
                   <input type="checkbox" required class="mt-0.5 border-gray-300 text-[#8c3b4a] focus:ring-[#8c3b4a] rounded-sm cursor-pointer" />
                   <p class="text-[11px] text-gray-500 leading-tight">
                     <strong class="text-[#8c3b4a]">Required.</strong> Yes, unlock my <strong class="text-black">{{ formattedWelcomeDiscount }}</strong> gift instantly! Create my account and keep me updated with exclusive perks, styling tips, and new arrivals.
                   </p>
-                </div>
+                </div> -->
+
+                <!-- 👇 CHECKBOX AUTO-SUBSCRIBE TERHUBUNG KE API 👇 -->
+                <!-- <label
+                  for="popupSubscribe"
+                  class="flex items-start gap-2 mt-2 mb-3 cursor-pointer select-none"
+                >
+                  <input
+                    id="popupSubscribe"
+                    type="checkbox"
+                    v-model="regForm.is_subscribed"
+                    required
+                    class="mt-0.5 border-gray-300 text-[#8c3b4a] focus:ring-[#8c3b4a] rounded-sm cursor-pointer shrink-0"
+                  />
+                  <span class="text-[11px] text-gray-500 leading-tight">
+                    <strong class="text-[#8c3b4a]">Required.</strong> Yes, unlock my
+                    <strong class="text-black">{{ formattedWelcomeDiscount }}</strong> gift
+                    instantly! By checking this box, you create your account, automatically
+                    subscribe to our newsletter, and receive exclusive perks, styling tips,
+                    and new arrivals via email.
+                  </span>
+                </label> -->
+
+                <label
+                  for="popupSubscribe"
+                  class="flex items-start gap-2 mt-2 mb-3 cursor-pointer select-none"
+                >
+                  <input
+                    id="popupSubscribe"
+                    type="checkbox"
+                    v-model="regForm.is_subscribed"
+                    class="mt-0.5 border-gray-300 text-[#8c3b4a] focus:ring-[#8c3b4a] rounded-sm cursor-pointer shrink-0"
+                  />
+                  <span class="text-[11px] text-gray-500 leading-tight">
+                     Yes, unlock my
+                    <strong class="text-black">{{ formattedWelcomeDiscount }}</strong> gift
+                    instantly! By checking this box, you create your account, automatically
+                    subscribe to our newsletter, and receive exclusive perks, styling tips,
+                    and new arrivals via email.
+                  </span>
+                </label>
 
                 <button type="submit" :disabled="isRegistering" class="w-full bg-[#8c3b4a] text-white font-bold uppercase tracking-widest text-[13px] py-4 rounded-lg hover:bg-[#6b2b37] transition-colors shadow-lg mt-2">
                   <span v-if="!isRegistering">CLAIM MY {{ formattedWelcomeDiscount }}</span>
@@ -6596,7 +6636,7 @@ const promoEmail = ref("");
 const isClaimingPromo = ref(false);
 
 const regForm = ref({
-  first_name: "", last_name: "", email: "", password: "", birthday_date: ""
+  first_name: "", last_name: "", email: "", password: "", birthday_date: "", is_subscribed: false,
 });
 const isRegistering = ref(false);
 
