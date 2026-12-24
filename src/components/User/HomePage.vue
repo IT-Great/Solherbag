@@ -6613,6 +6613,7 @@ import { useI18n } from "vue-i18n";
 // import banner2 from "../../assets/Banner_bbbbb.png";
 import banner1 from "../../assets/Banner-Oktober-01.jpg";
 import banner2 from "../../assets/Banner-Oktober-02.jpg";
+import christmasBanner from "../../assets/christmas-banner.jpeg";
 // import banner3 from "../../assets/11.11_banner.jpg";
 
 import heroVideo from "../../assets/biggest_sale_of_the_year.mp4";
@@ -6621,7 +6622,7 @@ const isAuthenticated = computed(() => !!localStorage.getItem("token"));
 const userData = ref(null);
 
 const ACTIVE_POPUP = ref("default");
-const banners = [banner1, banner2];
+const banners = [christmasBanner, banner1, banner2];
 const currentBannerIndex = ref(0);
 const currentBanner = computed(() => banners[currentBannerIndex.value]);
 let slideInterval = null;
