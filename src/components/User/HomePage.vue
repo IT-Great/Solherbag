@@ -6013,35 +6013,8 @@ onUnmounted(() => {
 }
 </style> -->
 
-<template>
+<!-- <template>
   <section class="relative w-full overflow-x-hidden bg-white">
-    <!-- 👇 UPGRADE: Banner Utama dengan Indikator Dots 👇 -->
-    <!-- <div
-      v-reveal
-      class="relative w-full max-w-[1600px] mx-auto aspect-[2/1] overflow-hidden cursor-pointer bg-gray-100 mt-[20px] group"
-    >
-      <Transition name="banner-fade">
-        <img
-          :key="currentBannerIndex"
-          :src="currentBanner"
-          alt="SolHer Product"
-          @click="$router.push('/collections')"
-          class="absolute inset-0 object-cover w-full h-full transition-transform duration-1000 group-hover:scale-105"
-        />
-      </Transition>
-
-      <div class="absolute z-10 flex gap-2 -translate-x-1/2 bottom-6 left-1/2">
-        <button
-          v-for="(banner, idx) in banners"
-          :key="idx"
-          @click="currentBannerIndex = idx"
-          :class="idx === currentBannerIndex ? 'w-8 bg-white' : 'w-2 bg-white/50 hover:bg-white/80'"
-          class="h-2 transition-all duration-300 rounded-full"
-        ></button>
-      </div>
-    </div> -->
-
-    <!-- 👇 UPGRADE: Hero Video Banner (Autoplay & Loop) 👇 -->
     <div
       v-reveal
       @click="$router.push('/collections')"
@@ -6058,7 +6031,6 @@ onUnmounted(() => {
       ></video>
     </div>
 
-    <!-- Title & Description -->
     <div v-reveal class="max-w-3xl px-6 py-16 mx-auto text-center md:py-24">
       <h2 class="mb-6 font-serif text-3xl font-light tracking-tight text-black md:text-4xl">
         {{ $t("home.title_one") }}
@@ -6068,7 +6040,6 @@ onUnmounted(() => {
       </p>
     </div>
 
-    <!-- 2 Featured Split Banners (Editorial Style) -->
     <div v-reveal class="grid w-full grid-cols-1 gap-2 px-2 overflow-hidden md:grid-cols-2 md:px-6 max-w-[1600px] mx-auto">
       <div
         class="relative overflow-hidden cursor-pointer group rounded-xl"
@@ -6113,7 +6084,6 @@ onUnmounted(() => {
       </router-link>
     </div>
 
-    <!-- 👇 UPGRADE: Trending Products dengan Background Kontras Halus 👇 -->
     <div
       v-if="!isLoading && state.trendingProducts?.length > 0"
       v-reveal
@@ -6172,7 +6142,6 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- 👇 UPGRADE: Interactive Tabbed Collections (Menghilangkan Scroll Fatigue) 👇 -->
     <div class="w-full px-6 py-24 bg-white">
       <div class="mx-auto max-w-[1600px]">
         <div class="flex flex-col items-center mb-12 md:flex-row md:justify-between">
@@ -6185,7 +6154,6 @@ onUnmounted(() => {
             </p>
           </div>
           
-          <!-- TABS -->
           <div class="flex gap-6 mt-8 overflow-x-auto border-b border-gray-200 md:mt-0 max-w-[100vw] scrollbar-hide px-2">
             <button
               v-for="tab in collectionTabs"
@@ -6203,7 +6171,6 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- SKELETON LOADER -->
         <div v-if="isLoading" class="flex gap-5 overflow-hidden">
           <div v-for="n in 4" :key="n" class="flex-shrink-0 w-[260px] md:w-[320px] animate-pulse">
             <div class="bg-gray-100 rounded-2xl mb-4 w-full aspect-[4/5]"></div>
@@ -6212,7 +6179,6 @@ onUnmounted(() => {
           </div>
         </div>
 
-        <!-- PRODUCTS CAROUSEL -->
         <Transition name="fade" mode="out-in">
           <div :key="activeCollection" class="flex gap-5 pb-6 overflow-x-auto scrollbar-hide snap-x">
             <div
@@ -6221,19 +6187,6 @@ onUnmounted(() => {
               @click="$router.push(`/products/${p.slug || p.id}`)"
               class="group flex-shrink-0 w-[260px] md:w-[320px] cursor-pointer snap-start"
             >
-              <!-- <div class="relative mb-4 overflow-hidden bg-gray-100 rounded-2xl aspect-[4/5]">
-                <img
-                  :src="p.image"
-                  class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
-                  loading="lazy"
-                />
-                <div
-                  v-if="p.stock < 5"
-                  class="absolute bottom-3 left-3 bg-white/90 backdrop-blur text-red-600 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest rounded shadow-sm"
-                >
-                  Only {{ p.stock }} left
-                </div>
-              </div> -->
               <div class="relative mb-4 overflow-hidden bg-gray-100 rounded-2xl aspect-[4/5]">
                 <img
                   :src="p.image"
@@ -6241,7 +6194,6 @@ onUnmounted(() => {
                   loading="lazy"
                 />
                 
-                <!-- 👇 PERBAIKAN: Pisahkan Logika Sold Out & Low Stock 👇 -->
                 <div
                   v-if="p.stock <= 0"
                   class="absolute inset-0 flex items-center justify-center z-10 bg-white/60 backdrop-blur-[1px]"
@@ -6256,7 +6208,6 @@ onUnmounted(() => {
                 >
                   Only {{ p.stock }} left
                 </div>
-                <!-- 👆 =============================================== 👆 -->
               </div>
               <h4 class="text-[11px] font-bold text-gray-900 uppercase tracking-widest truncate group-hover:text-[#8c3b4a] transition-colors">
                 {{ p.name }}
@@ -6278,7 +6229,6 @@ onUnmounted(() => {
               </div>
             </div>
             
-            <!-- Fallback if empty -->
             <div v-if="activeCollectionData.length === 0" class="flex items-center justify-center w-full py-20 text-gray-400 italic font-serif">
               New pieces arriving soon...
             </div>
@@ -6286,9 +6236,7 @@ onUnmounted(() => {
         </Transition>
       </div>
     </div>
-    <!-- 👆 AKHIR DARI UPGRADE TABBED COLLECTIONS 👆 -->
 
-    <!-- WHY CHOOSE US / VALUE PROPOSITION SECTION -->
     <div class="w-full py-24 bg-[#FAF9F8] border-t border-gray-100">
       <div class="px-6 mx-auto max-w-[1600px]">
         <div v-reveal class="mb-16 text-center">
@@ -6303,7 +6251,6 @@ onUnmounted(() => {
         <div v-reveal class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4 md:gap-8">
           <div v-for="i in 4" :key="i" class="flex flex-col items-center text-center group">
             <div class="flex items-center justify-center w-20 h-20 mb-6 text-gray-900 transition-all duration-500 border border-gray-200 rounded-full bg-white group-hover:-translate-y-2 group-hover:shadow-xl group-hover:border-black">
-              <!-- Icons -->
               <svg v-if="i===1" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z" /></svg>
               <svg v-if="i===2" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
               <svg v-if="i===3" xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
@@ -6320,7 +6267,6 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- AFFILIATE BANNER -->
     <div v-reveal class="w-full px-6 py-16 text-white bg-black">
       <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
         <div>
@@ -6340,7 +6286,6 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- CUSTOMER REVIEWS SECTION -->
     <div v-if="publicReviews.length > 0" class="w-full px-6 py-24 bg-white border-t border-gray-100">
       <div class="mx-auto max-w-[1600px]">
         <div v-reveal class="flex flex-col items-center justify-center mb-16 text-center">
@@ -6357,31 +6302,26 @@ onUnmounted(() => {
         </div>
 
         <div v-else v-reveal class="flex gap-6 pb-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide px-2">
-          <!-- Review Card -->
           <div
             v-for="review in publicReviews"
             :key="'rev-' + review.id"
             class="flex-shrink-0 w-[320px] md:w-[400px] p-8 bg-[#FAF9F8] shadow-sm snap-center rounded-2xl flex flex-col justify-between relative group"
           >
-            <!-- Watermark Quote -->
             <div class="absolute top-4 right-6 text-8xl text-gray-200/50 font-serif leading-none select-none z-0">
               "
             </div>
             
             <div class="relative z-10">
-              <!-- Bintang -->
               <div class="flex items-center gap-1 mb-6 text-[#D4AF37]">
                 <svg v-for="i in 5" :key="i" :class="i <= review.rating ? 'fill-current' : 'text-gray-300 fill-current'" class="w-4 h-4" viewBox="0 0 20 20">
                   <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               </div>
 
-              <!-- Komentar -->
               <p class="mb-8 text-[14px] italic font-light leading-relaxed text-gray-700 line-clamp-4">
                 "{{ review.comment }}"
               </p>
 
-              <!-- Bukti Foto -->
               <div v-if="review.images && review.images.length > 0" class="flex gap-3 mb-8">
                 <img
                   v-for="(img, index) in review.images.slice(0, 3)"
@@ -6392,7 +6332,6 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <!-- Identitas User & Produk -->
             <div class="flex items-center gap-4 pt-6 border-t border-gray-200 relative z-10">
               <div class="flex items-center justify-center w-12 h-12 font-serif text-xl font-bold text-white bg-black rounded-full">
                 {{ review.user?.first_name ? review.user.first_name.charAt(0).toUpperCase() : "S" }}
@@ -6415,7 +6354,6 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Final CTA Banner -->
     <div
       v-reveal
       class="relative w-full h-[400px] md:h-[600px] overflow-hidden cursor-pointer group"
@@ -6438,7 +6376,6 @@ onUnmounted(() => {
       </div>
     </div>
 
-    <!-- Promo Popup -->
     <Transition
       enter-active-class="transition duration-700 ease-out"
       enter-from-class="scale-95 translate-y-10 opacity-0"
@@ -6460,12 +6397,9 @@ onUnmounted(() => {
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
 
-          <!-- <div class="relative hidden bg-gray-200 md:block md:w-[45%]">
-            <img src="../../assets/DSCF2551.jpg" alt="Solher Bags" class="object-cover w-full h-full" />
-          </div> -->
+          
 
           <div class="relative hidden bg-gray-200 md:block md:w-[45%]">
-            <!-- 👇 PERBAIKAN: Menampilkan gambar berbeda berdasarkan status Login 👇 -->
             <img 
               v-if="!isAuthenticated" 
               src="../../assets/DSCF2551.jpg" 
@@ -6478,7 +6412,6 @@ onUnmounted(() => {
               alt="Solher Bags Premium" 
               class="object-cover w-full h-full" 
             />
-            <!-- 👆 ======================================================== 👆 -->
           </div>
 
           <div class="flex flex-col justify-center w-full px-8 py-10 md:px-12 md:py-12 md:w-[55%] overflow-y-auto custom-scrollbar">
@@ -6504,40 +6437,9 @@ onUnmounted(() => {
                 <input type="password" v-model="regForm.password" placeholder="Password (Min. 8 chars) *" minlength="8" class="w-full border border-gray-300 bg-[#FAF9F8] px-4 py-3 text-[13px] focus:border-black outline-none rounded-lg" required />
                 <input type="date" v-model="regForm.birthday_date" class="w-full border border-gray-300 bg-[#FAF9F8] px-4 py-3 text-[13px] text-gray-500 focus:border-black outline-none rounded-lg" required />
                 
-                <!-- <div class="flex items-start gap-2 mt-2 mb-2">
-                  <input type="checkbox" required class="mt-1 border-gray-300 text-[#8c3b4a] focus:ring-[#8c3b4a] rounded-sm" />
-                  <p class="text-[11px] text-gray-500 leading-tight">
-                    <strong class="text-[#8c3b4a]">Required.</strong> I'd love to claim my gift. Withdraw anytime by checking out minimum {{ formattedMinPurchase }}.
-                  </p>
-                </div> -->
+                
 
-                <!-- <div class="flex items-start gap-2 mt-2 mb-3">
-                  <input type="checkbox" required class="mt-0.5 border-gray-300 text-[#8c3b4a] focus:ring-[#8c3b4a] rounded-sm cursor-pointer" />
-                  <p class="text-[11px] text-gray-500 leading-tight">
-                    <strong class="text-[#8c3b4a]">Required.</strong> Yes, unlock my <strong class="text-black">{{ formattedWelcomeDiscount }}</strong> gift instantly! Create my account and keep me updated with exclusive perks, styling tips, and new arrivals.
-                  </p>
-                </div> -->
-
-                <!-- 👇 CHECKBOX AUTO-SUBSCRIBE TERHUBUNG KE API 👇 -->
-                <!-- <label
-                  for="popupSubscribe"
-                  class="flex items-start gap-2 mt-2 mb-3 cursor-pointer select-none"
-                >
-                  <input
-                    id="popupSubscribe"
-                    type="checkbox"
-                    v-model="regForm.is_subscribed"
-                    required
-                    class="mt-0.5 border-gray-300 text-[#8c3b4a] focus:ring-[#8c3b4a] rounded-sm cursor-pointer shrink-0"
-                  />
-                  <span class="text-[11px] text-gray-500 leading-tight">
-                    <strong class="text-[#8c3b4a]">Required.</strong> Yes, unlock my
-                    <strong class="text-black">{{ formattedWelcomeDiscount }}</strong> gift
-                    instantly! By checking this box, you create your account, automatically
-                    subscribe to our newsletter, and receive exclusive perks, styling tips,
-                    and new arrivals via email.
-                  </span>
-                </label> -->
+                
 
                 <label
                   for="popupSubscribe"
@@ -6910,6 +6812,1116 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener("currency-changed", updateCurrencyState);
+});
+</script>
+
+<style scoped>
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.contain {
+  contain: layout paint;
+}
+.banner-fade-enter-active,
+.banner-fade-leave-active {
+  transition: opacity 1.5s ease-in-out;
+}
+.banner-fade-enter-from,
+.banner-fade-leave-to {
+  opacity: 0;
+}
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+</style> -->
+
+<template>
+  <section class="relative w-full overflow-x-hidden bg-white">
+    <!-- Banner Utama Gambar dengan Indikator Dots -->
+    <div
+      v-reveal
+      class="relative w-full max-w-[1600px] mx-auto aspect-[2/1] overflow-hidden cursor-pointer bg-gray-100 mt-[20px] group"
+    >
+      <Transition name="banner-fade">
+        <img
+          :key="currentBannerIndex"
+          :src="currentBanner"
+          alt="SolHer Product"
+          @click="$router.push('/collections')"
+          class="absolute inset-0 object-cover w-full h-full transition-transform duration-1000 group-hover:scale-105"
+        />
+      </Transition>
+
+      <!-- Banner Navigation Dots -->
+      <div class="absolute z-10 flex gap-2 -translate-x-1/2 bottom-6 left-1/2">
+        <button
+          v-for="(banner, idx) in banners"
+          :key="idx"
+          type="button"
+          @click="goToBanner(idx)"
+          :class="
+            idx === currentBannerIndex
+              ? 'w-8 bg-white'
+              : 'w-2 bg-white/50 hover:bg-white/80'
+          "
+          class="h-2 transition-all duration-300 rounded-full"
+        ></button>
+      </div>
+    </div>
+
+    <!-- Title & Description -->
+    <div v-reveal class="max-w-3xl px-6 py-16 mx-auto text-center md:py-24">
+      <h2 class="mb-6 font-serif text-3xl font-light tracking-tight text-black md:text-4xl">
+        {{ $t("home.title_one") }}
+      </h2>
+      <p class="text-sm font-light leading-relaxed text-gray-600 md:text-base">
+        {{ $t("home.description_one") }}
+      </p>
+    </div>
+
+    <!-- 2 Featured Split Banners (Editorial Style) -->
+    <div
+      v-reveal
+      class="grid w-full grid-cols-1 gap-2 px-2 overflow-hidden md:grid-cols-2 md:px-6 max-w-[1600px] mx-auto"
+    >
+      <div
+        class="relative overflow-hidden cursor-pointer group rounded-xl"
+        @click="navigateToSpecificProduct('ZAHARA MOCCA')"
+      >
+        <img
+          src="../../assets/DSCF2648.jpg"
+          class="w-full h-[450px] md:h-[600px] object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+        <div
+          class="absolute inset-0 flex items-center justify-center transition-all duration-500 opacity-0 bg-black/30 group-hover:opacity-100"
+        >
+          <span
+            class="px-8 py-3.5 text-xs font-bold tracking-[0.2em] text-black uppercase bg-white shadow-2xl backdrop-blur-sm"
+          >
+            {{ $t("home.discover_product_one") }}
+          </span>
+        </div>
+      </div>
+
+      <div
+        class="relative overflow-hidden cursor-pointer group rounded-xl"
+        @click="navigateToSpecificProduct('Altheara')"
+      >
+        <img
+          src="../../assets/Altheara.png"
+          class="w-full h-[450px] md:h-[600px] object-cover group-hover:scale-105 transition-transform duration-700"
+        />
+        <div
+          class="absolute inset-0 flex items-center justify-center transition-all duration-500 opacity-0 bg-black/30 group-hover:opacity-100"
+        >
+          <span
+            class="px-8 py-3.5 text-xs font-bold tracking-[0.2em] text-black uppercase bg-white shadow-2xl backdrop-blur-sm"
+          >
+            ALTHEARA
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div v-reveal class="max-w-4xl px-6 py-16 mx-auto text-center md:py-24">
+      <h2 class="mb-8 font-serif text-2xl font-medium leading-snug text-black md:text-3xl">
+        {{ $t("home.title_two_first") }} <br />{{ $t("home.title_two_two") }}
+      </h2>
+      <router-link
+        to="/collections"
+        class="inline-block bg-black hover:bg-gray-800 px-10 py-4 font-bold text-white text-xs uppercase tracking-[0.2em] transition-colors shadow-lg hover:shadow-xl"
+      >
+        {{ $t("home.shop_now_btn") }}
+      </router-link>
+    </div>
+
+    <!-- Trending Products dengan Background Kontras Halus -->
+    <div
+      v-if="!isLoading && state.trendingProducts?.length > 0"
+      v-reveal
+      class="w-full px-6 py-20 border-t border-b border-gray-100 bg-[#FAF9F8]"
+    >
+      <div class="mx-auto max-w-[1600px]">
+        <div class="flex items-end justify-between mb-10">
+          <div>
+            <h3 class="font-serif text-3xl italic font-light text-red-800 md:text-4xl">
+              Trending Now
+            </h3>
+            <p class="mt-2 text-xs font-bold tracking-widest text-gray-500 uppercase">
+              Our most loved pieces this week
+            </p>
+          </div>
+          <router-link
+            to="/collections"
+            class="hidden text-xs font-bold tracking-widest text-black underline uppercase transition md:block hover:text-red-700"
+          >
+            View All
+          </router-link>
+        </div>
+
+        <div class="flex gap-5 pb-6 overflow-x-auto scrollbar-hide snap-x">
+          <div
+            v-for="p in state.trendingProducts"
+            :key="'trend-' + p.id"
+            @click="$router.push(`/products/${p.slug || p.id}`)"
+            class="group flex-shrink-0 w-[260px] md:w-[320px] cursor-pointer snap-start"
+          >
+            <div class="relative mb-4 overflow-hidden bg-gray-200 shadow-sm rounded-2xl aspect-[4/5]">
+              <img
+                :src="p.image"
+                class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+                loading="lazy"
+              />
+              <div
+                class="absolute top-3 left-3 bg-red-600 text-white px-3 py-1 rounded-sm text-[9px] font-black uppercase tracking-widest shadow-md"
+              >
+                HOT
+              </div>
+            </div>
+            <h4
+              class="text-xs font-bold tracking-widest text-gray-900 uppercase truncate transition-colors group-hover:text-red-700"
+            >
+              {{ p.name }}
+            </h4>
+            <div class="flex items-center gap-2 mt-1">
+              <p v-if="p.discount_price" class="text-sm font-bold text-red-600">
+                {{ formatCurrencyDisplay(getDiscountToDisplay(p)) }}
+              </p>
+              <p
+                :class="
+                  p.discount_price
+                    ? 'text-[10px] text-gray-400 line-through'
+                    : 'font-bold text-sm text-gray-900'
+                "
+              >
+                {{ formatCurrencyDisplay(getPriceToDisplay(p)) }}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Tabbed Collections -->
+    <div class="w-full px-6 py-24 bg-white">
+      <div class="mx-auto max-w-[1600px]">
+        <div class="flex flex-col items-center mb-12 md:flex-row md:justify-between">
+          <div>
+            <h3 v-reveal class="font-serif text-3xl italic font-light text-gray-900 md:text-4xl">
+              Curated Collections
+            </h3>
+            <p class="mt-2 text-xs font-bold tracking-widest text-gray-500 uppercase">
+              Explore our signatures
+            </p>
+          </div>
+
+          <!-- TABS -->
+          <div
+            class="flex gap-6 mt-8 overflow-x-auto border-b border-gray-200 md:mt-0 max-w-[100vw] scrollbar-hide px-2"
+          >
+            <button
+              v-for="tab in collectionTabs"
+              :key="tab.id"
+              @click="activeCollection = tab.id"
+              :class="[
+                'pb-3 font-bold text-[10px] md:text-xs uppercase tracking-widest transition-all whitespace-nowrap border-b-2',
+                activeCollection === tab.id
+                  ? 'border-black text-black'
+                  : 'border-transparent text-gray-400 hover:text-gray-700',
+              ]"
+            >
+              {{ tab.label }}
+            </button>
+          </div>
+        </div>
+
+        <!-- SKELETON LOADER -->
+        <div v-if="isLoading" class="flex gap-5 overflow-hidden">
+          <div
+            v-for="n in 4"
+            :key="n"
+            class="flex-shrink-0 w-[260px] md:w-[320px] animate-pulse"
+          >
+            <div class="bg-gray-100 rounded-2xl mb-4 w-full aspect-[4/5]"></div>
+            <div class="w-1/2 h-3 mb-2 bg-gray-200 rounded"></div>
+            <div class="w-1/4 h-3 bg-gray-100 rounded"></div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS CAROUSEL -->
+        <Transition name="fade" mode="out-in">
+          <div :key="activeCollection" class="flex gap-5 pb-6 overflow-x-auto scrollbar-hide snap-x">
+            <div
+              v-for="p in activeCollectionData"
+              :key="p.id"
+              @click="$router.push(`/products/${p.slug || p.id}`)"
+              class="group flex-shrink-0 w-[260px] md:w-[320px] cursor-pointer snap-start"
+            >
+              <div class="relative mb-4 overflow-hidden bg-gray-100 rounded-2xl aspect-[4/5]">
+                <img
+                  :src="p.image"
+                  class="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110"
+                  loading="lazy"
+                />
+
+                <!-- Logika Sold Out & Low Stock -->
+                <div
+                  v-if="p.stock <= 0"
+                  class="absolute inset-0 flex items-center justify-center z-10 bg-white/60 backdrop-blur-[1px]"
+                >
+                  <span
+                    class="px-5 py-2 text-[10px] font-black tracking-[0.3em] text-gray-900 uppercase bg-white border border-gray-200"
+                  >
+                    Sold Out
+                  </span>
+                </div>
+                <div
+                  v-else-if="p.stock < 5"
+                  class="absolute bottom-3 left-3 z-10 bg-white/90 backdrop-blur text-red-600 px-3 py-1.5 text-[9px] font-black uppercase tracking-widest rounded shadow-sm"
+                >
+                  Only {{ p.stock }} left
+                </div>
+              </div>
+              <h4
+                class="text-[11px] font-bold text-gray-900 uppercase tracking-widest truncate group-hover:text-[#8c3b4a] transition-colors"
+              >
+                {{ p.name }}
+              </h4>
+              <div class="flex items-center gap-2 mt-1">
+                <template v-if="getDiscountStatus(p).active">
+                  <p class="text-sm font-bold text-red-600 md:text-base">
+                    {{ formatCurrencyDisplay(getDiscountToDisplay(p)) }}
+                  </p>
+                  <p class="text-[10px] text-gray-400 line-through">
+                    {{ formatCurrencyDisplay(getPriceToDisplay(p)) }}
+                  </p>
+                </template>
+                <template v-else>
+                  <p class="text-sm font-medium text-black">
+                    {{ formatCurrencyDisplay(getPriceToDisplay(p)) }}
+                  </p>
+                </template>
+              </div>
+            </div>
+
+            <!-- Fallback if empty -->
+            <div
+              v-if="activeCollectionData.length === 0"
+              class="flex items-center justify-center w-full py-20 font-serif italic text-gray-400"
+            >
+              New pieces arriving soon...
+            </div>
+          </div>
+        </Transition>
+      </div>
+    </div>
+
+    <!-- WHY CHOOSE US / VALUE PROPOSITION SECTION -->
+    <div class="w-full py-24 bg-[#FAF9F8] border-t border-gray-100">
+      <div class="px-6 mx-auto max-w-[1600px]">
+        <div v-reveal class="mb-16 text-center">
+          <h3 class="mb-4 font-serif text-3xl italic font-light text-gray-900 md:text-4xl">
+            {{ $t("home.difference_title") }}
+          </h3>
+          <p class="text-xs font-bold tracking-widest text-gray-500 uppercase">
+            {{ $t("home.difference_subtitle") }}
+          </p>
+        </div>
+
+        <div v-reveal class="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-4 md:gap-8">
+          <div v-for="i in 4" :key="i" class="flex flex-col items-center text-center group">
+            <div
+              class="flex items-center justify-center w-20 h-20 mb-6 text-gray-900 transition-all duration-500 bg-white border border-gray-200 rounded-full group-hover:-translate-y-2 group-hover:shadow-xl group-hover:border-black"
+            >
+              <svg
+                v-if="i === 1"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-8 h-8"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"
+                />
+              </svg>
+              <svg
+                v-if="i === 2"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-8 h-8"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"
+                />
+              </svg>
+              <svg
+                v-if="i === 3"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-8 h-8"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
+                />
+              </svg>
+              <svg
+                v-if="i === 4"
+                xmlns="http://www.w3.org/2000/svg"
+                class="w-8 h-8"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                stroke-width="1.2"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"
+                />
+              </svg>
+            </div>
+            <h4 class="mb-3 text-sm font-bold tracking-widest text-gray-900 uppercase">
+              {{ $t(`home.value_${i}_title`) }}
+            </h4>
+            <p class="text-[13px] font-light leading-relaxed text-gray-600 max-w-[250px]">
+              {{ $t(`home.value_${i}_desc`) }}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AFFILIATE BANNER -->
+    <div v-reveal class="w-full px-6 py-16 text-white bg-black">
+      <div
+        class="max-w-[1600px] mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left"
+      >
+        <div>
+          <h3 class="mb-2 font-serif text-3xl italic font-light md:text-4xl text-[#D4AF37]">
+            {{ $t("home.affiliate_banner_title") }}
+          </h3>
+          <p class="max-w-lg text-sm font-light text-gray-300">
+            {{ $t("home.affiliate_banner_desc") }}
+          </p>
+        </div>
+        <router-link
+          to="/affiliate"
+          class="px-8 py-4 text-xs font-bold tracking-widest text-black uppercase transition bg-white hover:bg-gray-200 whitespace-nowrap shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_30px_rgba(255,255,255,0.4)]"
+        >
+          {{ $t("home.affiliate_banner_btn") }}
+        </router-link>
+      </div>
+    </div>
+
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <div v-if="publicReviews.length > 0" class="w-full px-6 py-24 bg-white border-t border-gray-100">
+      <div class="mx-auto max-w-[1600px]">
+        <div v-reveal class="flex flex-col items-center justify-center mb-16 text-center">
+          <h3 class="mb-4 font-serif text-3xl italic font-light text-gray-900 md:text-4xl">
+            {{ $t("home.loved_by_our_clients") }}
+          </h3>
+          <p class="text-xs font-bold tracking-widest text-gray-500 uppercase">
+            {{ $t("home.discover_what_they_say_about_our_premium_pieces") }}
+          </p>
+        </div>
+
+        <div v-if="isLoadingReviews" class="flex justify-center w-full">
+          <div class="w-8 h-8 border-4 border-gray-200 rounded-full border-t-black animate-spin"></div>
+        </div>
+
+        <div
+          v-else
+          v-reveal
+          class="flex gap-6 px-2 pb-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+        >
+          <!-- Review Card -->
+          <div
+            v-for="review in publicReviews"
+            :key="'rev-' + review.id"
+            class="flex-shrink-0 w-[320px] md:w-[400px] p-8 bg-[#FAF9F8] shadow-sm snap-center rounded-2xl flex flex-col justify-between relative group"
+          >
+            <!-- Watermark Quote -->
+            <div
+              class="absolute z-0 font-serif leading-none select-none top-4 right-6 text-8xl text-gray-200/50"
+            >
+              "
+            </div>
+
+            <div class="relative z-10">
+              <!-- Bintang -->
+              <div class="flex items-center gap-1 mb-6 text-[#D4AF37]">
+                <svg
+                  v-for="i in 5"
+                  :key="i"
+                  :class="i <= review.rating ? 'fill-current' : 'text-gray-300 fill-current'"
+                  class="w-4 h-4"
+                  viewBox="0 0 20 20"
+                >
+                  <path
+                    d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"
+                  />
+                </svg>
+              </div>
+
+              <!-- Komentar -->
+              <p class="mb-8 text-[14px] italic font-light leading-relaxed text-gray-700 line-clamp-4">
+                "{{ review.comment }}"
+              </p>
+
+              <!-- Bukti Foto -->
+              <div v-if="review.images && review.images.length > 0" class="flex gap-3 mb-8">
+                <img
+                  v-for="(img, index) in review.images.slice(0, 3)"
+                  :key="index"
+                  :src="img"
+                  class="object-cover border border-gray-200 rounded-lg shadow-sm cursor-pointer w-14 h-14 hover:opacity-80"
+                />
+              </div>
+            </div>
+
+            <!-- Identitas User & Produk -->
+            <div class="relative z-10 flex items-center gap-4 pt-6 border-t border-gray-200">
+              <div
+                class="flex items-center justify-center w-12 h-12 font-serif text-xl font-bold text-white bg-black rounded-full"
+              >
+                {{ review.user?.first_name ? review.user.first_name.charAt(0).toUpperCase() : "S" }}
+              </div>
+              <div class="flex-1 overflow-hidden">
+                <p class="text-xs font-bold text-gray-900 uppercase truncate">
+                  {{ review.user?.first_name || "Verified Buyer" }}
+                </p>
+                <p class="text-[11px] text-gray-500 truncate mt-1">
+                  Purchased:
+                  <span
+                    class="font-medium text-[#8c3b4a] cursor-pointer hover:underline"
+                    @click="$router.push(`/products/${review.product?.slug}`)"
+                    >{{ review.product?.name }}</span
+                  >
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Final CTA Banner -->
+    <div
+      v-reveal
+      class="relative w-full h-[400px] md:h-[600px] overflow-hidden cursor-pointer group"
+      @click="navigateToSpecificProduct('LAYTHEN BLACK')"
+    >
+      <img
+        src="../../assets/DSCF2048.jpg"
+        alt="Premium Materials"
+        class="object-cover w-full h-full transition-transform duration-[2000ms] group-hover:scale-110"
+      />
+      <div
+        class="absolute inset-0 flex items-center justify-center transition-colors duration-700 bg-black/40 group-hover:bg-black/50"
+      >
+        <div class="p-6 text-center">
+          <h2
+            class="max-w-xl mb-6 font-serif text-3xl font-light leading-tight text-white md:text-5xl"
+          >
+            {{ $t("home.cta_section_one") }} <br />{{ $t("home.cta_section_two") }}
+          </h2>
+          <span
+            class="inline-block border-b-2 border-white text-white font-bold uppercase tracking-widest text-[10px] pb-1 hover:text-gray-300 hover:border-gray-300 transition-colors"
+          >
+            Discover The Collection
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Promo Popup -->
+    <Transition
+      enter-active-class="transition duration-700 ease-out"
+      enter-from-class="scale-95 translate-y-10 opacity-0"
+      enter-to-class="scale-100 translate-y-0 opacity-100"
+      leave-active-class="transition duration-500 ease-in"
+      leave-from-class="scale-100 opacity-100"
+      leave-to-class="scale-95 opacity-0"
+    >
+      <div
+        v-if="showPromoPopup"
+        class="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm px-4"
+        @click.self="closePopup"
+      >
+        <div
+          v-if="ACTIVE_POPUP === 'default'"
+          class="relative flex flex-col w-full max-w-4xl overflow-hidden bg-white shadow-2xl md:flex-row rounded-2xl md:rounded-none"
+        >
+          <button
+            @click="closePopup"
+            class="absolute z-20 p-1 text-gray-500 transition bg-white rounded-full shadow-sm top-4 right-4 hover:text-black"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M6 18L18 6M6 6l12 12"
+              ></path>
+            </svg>
+          </button>
+
+          <div class="relative hidden bg-gray-200 md:block md:w-[45%]">
+            <img
+              v-if="!isAuthenticated"
+              src="../../assets/DSCF2551.jpg"
+              alt="Solher Bags"
+              class="object-cover w-full h-full"
+            />
+            <img
+              v-else
+              src="../../assets/DSCF5186.jpg"
+              alt="Solher Bags Premium"
+              class="object-cover w-full h-full"
+            />
+          </div>
+
+          <div
+            class="flex flex-col justify-center w-full px-8 py-10 md:px-12 md:py-12 md:w-[55%] overflow-y-auto custom-scrollbar"
+          >
+            <template v-if="!isAuthenticated">
+              <img
+                src="../../assets/solherbrandbook.png"
+                alt="Solher Logo"
+                class="object-contain h-6 mb-6 md:h-8 opacity-90"
+              />
+
+              <p class="text-[10px] font-bold tracking-widest text-[#8c3b4a] uppercase mb-2">
+                A Gift, With Love ❤️
+              </p>
+              <h2
+                class="text-[32px] md:text-[42px] font-serif text-[#111] mb-2 tracking-tight leading-[1.1]"
+              >
+                <span class="font-extrabold text-[#8c3b4a]">{{ formattedWelcomeDiscount }}</span>
+                <br />
+                <span class="text-[26px] md:text-[32px] font-light">is waiting for you.</span>
+              </h2>
+              <p class="text-[13px] text-gray-600 mb-6 leading-relaxed">
+                Join Solhér today and enjoy your welcome gift instantly credited as
+                <strong class="text-black">250 Points</strong>.
+              </p>
+
+              <form @submit.prevent="registerFromPopup" class="w-full space-y-3">
+                <div class="grid grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    v-model="regForm.first_name"
+                    placeholder="First Name *"
+                    class="w-full border border-gray-300 bg-[#FAF9F8] px-4 py-3 text-[13px] focus:border-black outline-none rounded-lg"
+                    required
+                  />
+                  <input
+                    type="text"
+                    v-model="regForm.last_name"
+                    placeholder="Last Name *"
+                    class="w-full border border-gray-300 bg-[#FAF9F8] px-4 py-3 text-[13px] focus:border-black outline-none rounded-lg"
+                    required
+                  />
+                </div>
+                <input
+                  type="email"
+                  v-model="regForm.email"
+                  placeholder="Email Address *"
+                  class="w-full border border-gray-300 bg-[#FAF9F8] px-4 py-3 text-[13px] focus:border-black outline-none rounded-lg"
+                  required
+                />
+                <input
+                  type="password"
+                  v-model="regForm.password"
+                  placeholder="Password (Min. 8 chars) *"
+                  minlength="8"
+                  class="w-full border border-gray-300 bg-[#FAF9F8] px-4 py-3 text-[13px] focus:border-black outline-none rounded-lg"
+                  required
+                />
+                <input
+                  type="date"
+                  v-model="regForm.birthday_date"
+                  class="w-full border border-gray-300 bg-[#FAF9F8] px-4 py-3 text-[13px] text-gray-500 focus:border-black outline-none rounded-lg"
+                  required
+                />
+
+                <!-- Checkbox Auto-Subscribe Terhubung ke API -->
+                <label
+                  for="popupSubscribe"
+                  class="flex items-start gap-2 mt-2 mb-3 cursor-pointer select-none"
+                >
+                  <input
+                    id="popupSubscribe"
+                    type="checkbox"
+                    v-model="regForm.is_subscribed"
+                    class="mt-0.5 border-gray-300 text-[#8c3b4a] focus:ring-[#8c3b4a] rounded-sm cursor-pointer shrink-0"
+                  />
+                  <span class="text-[11px] text-gray-500 leading-tight">
+                    Yes, unlock my
+                    <strong class="text-black">{{ formattedWelcomeDiscount }}</strong> gift
+                    instantly! By checking this box, you create your account, automatically
+                    subscribe to our newsletter, and receive exclusive perks, styling tips, and new
+                    arrivals via email.
+                  </span>
+                </label>
+
+                <button
+                  type="submit"
+                  :disabled="isRegistering"
+                  class="w-full bg-[#8c3b4a] text-white font-bold uppercase tracking-widest text-[13px] py-4 rounded-lg hover:bg-[#6b2b37] transition-colors shadow-lg mt-2"
+                >
+                  <span v-if="!isRegistering">CLAIM MY {{ formattedWelcomeDiscount }}</span>
+                  <div
+                    v-else
+                    class="w-4 h-4 mx-auto border-2 rounded-full border-white/30 border-t-white animate-spin"
+                  ></div>
+                </button>
+
+                <p class="text-[11px] text-center text-gray-500 mt-4">
+                  Already have an account?
+                  <router-link
+                    to="/login"
+                    class="underline text-black font-bold hover:text-[#8c3b4a]"
+                    >Log in here</router-link
+                  >
+                </p>
+              </form>
+            </template>
+
+            <template v-else>
+              <div class="py-8 my-auto text-center">
+                <img
+                  src="../../assets/solherbrandbook.png"
+                  alt="Solher Logo"
+                  class="object-contain h-6 mx-auto mb-8 md:h-8 opacity-90"
+                />
+
+                <p class="text-[10px] font-bold tracking-widest text-[#8c3b4a] uppercase mb-4">
+                  Welcome Back ✨
+                </p>
+                <h2
+                  class="text-[32px] md:text-[40px] font-serif text-[#111] mb-4 tracking-tight leading-[1.1]"
+                >
+                  <span class="font-light">Hello,</span>
+                  <br />
+                  <span class="font-extrabold text-[#8c3b4a]">
+                    {{ userData?.first_name || "Gorgeous" }}
+                  </span>
+                </h2>
+                <p class="text-[13px] text-gray-600 mb-8 leading-relaxed max-w-[280px] mx-auto">
+                  You're already part of the Solhér family. Don't forget to use your
+                  <strong class="text-black">Circle Privileges</strong> and collected points on
+                  your next checkout!
+                </p>
+
+                <button
+                  @click="
+                    router.push('/collections');
+                    closePopup();
+                  "
+                  class="w-full bg-[#8c3b4a] text-white font-bold uppercase tracking-widest text-[13px] py-4 rounded-lg hover:bg-[#6b2b37] transition-colors shadow-lg mb-5"
+                >
+                  SHOP NEW ARRIVALS
+                </button>
+
+                <p class="text-[11px] text-center text-gray-500">
+                  Share the love & earn rewards? <br />
+                  <router-link
+                    to="/affiliate"
+                    @click="closePopup"
+                    class="underline text-black font-bold mt-1.5 inline-block hover:text-[#8c3b4a]"
+                    >Invite a friend here</router-link
+                  >
+                </p>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
+    </Transition>
+  </section>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted, computed, nextTick } from "vue";
+import axios from "axios";
+import { useRouter } from "vue-router";
+import { BASE_URL } from "../../config/api.js";
+import { useProductStore } from "../../composables/useProductStore";
+import Swal from "sweetalert2";
+import { useI18n } from "vue-i18n";
+
+import banner1 from "../../assets/Banner-Oktober-01.jpg";
+import banner2 from "../../assets/Banner-Oktober-02.jpg";
+import christmasBanner from "../../assets/christmas-banner.jpeg";
+
+const isAuthenticated = computed(() => !!localStorage.getItem("token"));
+const userData = ref(null);
+
+const ACTIVE_POPUP = ref("default");
+const banners = [christmasBanner, banner1, banner2];
+const currentBannerIndex = ref(0);
+const currentBanner = computed(() => banners[currentBannerIndex.value]);
+let slideInterval = null;
+
+const startSlider = () => {
+  if (slideInterval) clearInterval(slideInterval);
+  slideInterval = setInterval(() => {
+    currentBannerIndex.value = (currentBannerIndex.value + 1) % banners.length;
+  }, 5000);
+};
+
+const goToBanner = (idx) => {
+  currentBannerIndex.value = idx;
+  startSlider();
+};
+
+const { state, fetchHomeData } = useProductStore();
+const isLoading = ref(false);
+
+const publicReviews = ref([]);
+const isLoadingReviews = ref(false);
+
+const promoEmail = ref("");
+const isClaimingPromo = ref(false);
+
+const regForm = ref({
+  first_name: "",
+  last_name: "",
+  email: "",
+  password: "",
+  birthday_date: "",
+  is_subscribed: false,
+});
+const isRegistering = ref(false);
+
+const registerFromPopup = async () => {
+  isRegistering.value = true;
+  try {
+    const res = await axios.post(`${BASE_URL}/register`, regForm.value);
+    if (res.data.access_token) {
+      localStorage.setItem("token", res.data.access_token);
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+      window.dispatchEvent(new Event("storage"));
+    }
+
+    closePopup();
+    Swal.fire({
+      icon: "success",
+      title: "A Gift, With Love ❤️",
+      text: "Rp 250.000 (250 Points) has been credited to your account!",
+      confirmButtonColor: "#8c3b4a",
+    });
+    router.push("/collections");
+  } catch (error) {
+    Swal.fire({
+      toast: true,
+      position: "top-end",
+      icon: "error",
+      title: error.response?.data?.message || "Registration failed",
+      showConfirmButton: false,
+      timer: 3000,
+    });
+  } finally {
+    isRegistering.value = false;
+  }
+};
+
+const showPromoPopup = ref(false);
+const { t } = useI18n();
+
+const convertToWIB = (dateString) => {
+  if (!dateString) return null;
+  const date = new Date(dateString);
+  date.setHours(date.getHours() - 7);
+  return date;
+};
+
+const currentCurrency = ref(localStorage.getItem("currency") || "IDR");
+
+const updateCurrencyState = () => {
+  currentCurrency.value = localStorage.getItem("currency") || "IDR";
+};
+
+const welcomeGiftValues = {
+  IDR: { value: 250000, symbol: "Rp " },
+  USD: { value: 15.63, symbol: "$" },
+  SGD: { value: 20.83, symbol: "S$" },
+  EUR: { value: 14.28, symbol: "€" },
+  AUD: { value: 23.8, symbol: "A$" },
+  MYR: { value: 74, symbol: "RM " },
+};
+
+const minPurchaseValues = {
+  IDR: { value: 1500000, symbol: "Rp " },
+  USD: { value: 93.78, symbol: "$" },
+  SGD: { value: 124.98, symbol: "S$" },
+  EUR: { value: 85.68, symbol: "€" },
+  AUD: { value: 142.8, symbol: "A$" },
+  MYR: { value: 444, symbol: "RM " },
+};
+
+const formattedWelcomeDiscount = computed(() => {
+  const activeCurrency = currentCurrency.value || "IDR";
+  const gift = welcomeGiftValues[activeCurrency] || welcomeGiftValues["IDR"];
+
+  let formattedValue = "";
+  if (activeCurrency === "IDR") {
+    formattedValue = new Intl.NumberFormat("id-ID").format(gift.value);
+  } else {
+    formattedValue = Number.isInteger(gift.value) ? gift.value : gift.value.toFixed(2);
+  }
+  return `${gift.symbol}${formattedValue}`;
+});
+
+const formattedMinPurchase = computed(() => {
+  const activeCurrency = currentCurrency.value || "IDR";
+  const minPurch = minPurchaseValues[activeCurrency] || minPurchaseValues["IDR"];
+
+  let formattedValue = "";
+  if (activeCurrency === "IDR") {
+    formattedValue = new Intl.NumberFormat("id-ID").format(minPurch.value);
+  } else {
+    formattedValue = Number.isInteger(minPurch.value)
+      ? minPurch.value
+      : minPurch.value.toFixed(2);
+  }
+  return `${minPurch.symbol}${formattedValue}`;
+});
+
+// Konfigurasi Tabs Koleksi
+const activeCollection = ref("volumeOne");
+
+const collectionTabs = [
+  { id: "volumeOne", label: "Vol 1: Goddess Of The Sun" },
+  { id: "volumeTwo", label: "Vol 2: Red Chapter" },
+  { id: "volumeThree", label: "Vol 3: Raya Heirloom" },
+  { id: "volumeFour", label: "Vol 4: In Between Us" },
+  { id: "leatherBelt", label: "Leather Belt" },
+  { id: "kovari", label: "Kovari" },
+];
+
+const activeCollectionData = computed(() => {
+  return state[activeCollection.value] || [];
+});
+
+const getDiscountStatus = (p) => {
+  const discObj = getDiscountToDisplay(p);
+  if (!p || !discObj || !discObj.value) {
+    return { active: false, upcoming: false, expired: false };
+  }
+  const now = new Date();
+  let active = true,
+    upcoming = false,
+    expired = false;
+  if (p.discount_start_date) {
+    const startDate = convertToWIB(p.discount_start_date);
+    if (now < startDate) {
+      active = false;
+      upcoming = true;
+    }
+  }
+  if (p.discount_end_date) {
+    const endDate = convertToWIB(p.discount_end_date);
+    if (now > endDate) {
+      active = false;
+      expired = true;
+    }
+  }
+  return { active, upcoming, expired };
+};
+
+const getPriceToDisplay = (product) => {
+  if (!product) return { value: 0, curr: "IDR" };
+  const curr = currentCurrency.value;
+  if (curr === "IDR") return { value: product.price, curr: "IDR" };
+  const prices =
+    typeof product.prices === "string" ? JSON.parse(product.prices) : product.prices || {};
+  if (prices[curr]) {
+    return { value: parseFloat(prices[curr]), curr: curr };
+  }
+  return { value: product.price, curr: "IDR" };
+};
+
+const getDiscountToDisplay = (product) => {
+  if (!product) return null;
+  const curr = currentCurrency.value;
+  if (curr === "IDR")
+    return product.discount_price ? { value: product.discount_price, curr: "IDR" } : null;
+  const discountPrices =
+    typeof product.discount_prices === "string"
+      ? JSON.parse(product.discount_prices)
+      : product.discount_prices || {};
+  if (discountPrices[curr]) {
+    return { value: parseFloat(discountPrices[curr]), curr: curr };
+  }
+  return product.discount_price ? { value: product.discount_price, curr: "IDR" } : null;
+};
+
+const formatCurrencyDisplay = (priceObj) => {
+  if (!priceObj) return "";
+  const { value, curr } = priceObj;
+  const symbols = { USD: "$", SGD: "S$", EUR: "€", AUD: "A$", MYR: "RM", IDR: "Rp " };
+  const formatter = new Intl.NumberFormat(curr === "IDR" ? "id-ID" : "en-US", {
+    minimumFractionDigits: curr === "IDR" ? 0 : 2,
+    maximumFractionDigits: curr === "IDR" ? 0 : 2,
+  });
+  return `${symbols[curr] || curr + " "}${formatter.format(value)}`;
+};
+
+const vReveal = {
+  mounted: (el) => {
+    el.classList.add(
+      "opacity-0",
+      "translate-y-12",
+      "transition-all",
+      "duration-[1000ms]",
+      "ease-out"
+    );
+    const observer = new IntersectionObserver(
+      (entries, observerInstance) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            el.classList.remove("opacity-0", "translate-y-12");
+            el.classList.add("opacity-100", "translate-y-0");
+            observerInstance.unobserve(el);
+          }
+        });
+      },
+      { threshold: 0.1, rootMargin: "0px 0px -50px 0px" }
+    );
+    observer.observe(el);
+  },
+};
+
+const router = useRouter();
+
+const fetchLatestReviews = async () => {
+  isLoadingReviews.value = true;
+  try {
+    const res = await axios.get(`${BASE_URL}/home/reviews`);
+    publicReviews.value = res.data;
+  } catch (error) {
+    console.error("Gagal mengambil data review:", error);
+  } finally {
+    isLoadingReviews.value = false;
+  }
+};
+
+const initData = async () => {
+  if (!state.isHomeLoaded) {
+    isLoading.value = true;
+    await fetchHomeData();
+    isLoading.value = false;
+  } else {
+    fetchHomeData();
+  }
+  fetchLatestReviews();
+};
+
+const navigateToSpecificProduct = async (query) => {
+  try {
+    const res = await axios.get(`${BASE_URL}/home/find-product`, { params: { query } });
+    router.push(`/products/${res.data.slug || res.data.id}`);
+  } catch (err) {
+    console.error("Product link broken or not found");
+  }
+};
+
+const closePopup = () => {
+  showPromoPopup.value = false;
+};
+
+const claimPromo = async () => {
+  if (!promoEmail.value) {
+    return Swal.fire({
+      toast: true,
+      position: "top-end",
+      icon: "warning",
+      title: "Please enter your email",
+      showConfirmButton: false,
+      timer: 3000,
+    });
+  }
+  isClaimingPromo.value = true;
+  try {
+    const payload = { email: promoEmail.value, currency: currentCurrency.value };
+    if (ACTIVE_POPUP.value === "merdeka") payload.campaign = "SOLHER17";
+    await axios.post(`${BASE_URL}/promo/claim`, payload);
+    Swal.fire({
+      icon: "success",
+      title: "Promo Claimed!",
+      text: `We've sent the exclusive promo code to ${promoEmail.value}. Check your inbox or spam folder!`,
+      confirmButtonColor: "#000",
+    });
+    closePopup();
+    if (!localStorage.getItem("token")) router.push("/register");
+  } catch (error) {
+    Swal.fire({
+      toast: true,
+      position: "top-end",
+      icon: "error",
+      title: error.response?.data?.message || "Failed to claim promo",
+      showConfirmButton: false,
+      timer: 4000,
+    });
+  } finally {
+    isClaimingPromo.value = false;
+  }
+};
+
+const handleStorageChange = (e) => {
+  if (e.key === "currency") updateCurrencyState();
+};
+
+onMounted(() => {
+  initData();
+  const userStr = localStorage.getItem("user");
+  if (userStr && userStr !== "undefined") {
+    try {
+      userData.value = JSON.parse(userStr);
+    } catch (e) {}
+  }
+  startSlider();
+  nextTick(() => {
+    setTimeout(() => {
+      showPromoPopup.value = true;
+    }, 100);
+  });
+  window.addEventListener("currency-changed", updateCurrencyState);
+  window.addEventListener("storage", handleStorageChange);
+});
+
+onUnmounted(() => {
+  if (slideInterval) clearInterval(slideInterval);
+  window.removeEventListener("currency-changed", updateCurrencyState);
+  window.removeEventListener("storage", handleStorageChange);
 });
 </script>
 
