@@ -639,7 +639,12 @@
     "save_address": "Simpan Alamat",
     "max_exchange" : "Maksimal penukaran: 5.000 Pts per pesanan.",
     "privilege" : "Gunakan keistimewaan tier eksklusif Anda untuk mendapatkan potongan",
-    "privilege2" : "% dari total pesanan produk ini."
+    "privilege2" : "% dari total pesanan produk ini.",
+    "holiday_notice_title": "Informasi Jadwal Pengiriman Libur",
+    "holiday_notice_subtitle": "Pilihan kurir pengiriman tidak tersedia pada tanggal yang dipilih dikarenakan jadwal libur operasional berikut:",
+    "holiday_rule_1": "Tanggal pengiriman terakhir sebelum libur adalah 30 Desember 2026.",
+    "holiday_rule_2": "Tidak ada pengiriman pada tanggal 25 & 27 Desember 2026, dan pada tanggal 31 Desember 2026 sampai 3 Januari 2027.",
+    "holiday_rule_3": "Pengiriman berlanjut pada tanggal 4 Januari 2027."
   },
   "product_detail": {
     "loading_solher": "Memuat produk Solher...",

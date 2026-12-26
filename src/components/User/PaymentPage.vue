@@ -20781,7 +20781,7 @@ onUnmounted(() => {
                 </div>
 
                 <!-- Courier List -->
-                <div>
+                <!-- <div>
                   <h3 class="pt-6 mb-4 text-sm font-bold tracking-widest uppercase border-t">{{
                     $t("payment.select_courier") }}</h3>
 
@@ -20822,6 +20822,62 @@ onUnmounted(() => {
                         </p>
                       </div>
                     </label>
+                  </div>
+                </div> -->
+
+                <!-- Courier List -->
+                <div>
+                  <h3 class="pt-6 mb-4 text-sm font-bold tracking-widest uppercase border-t">
+                    {{ $t("payment.select_courier") }}
+                  </h3>
+
+                  <div v-if="isLoadingRates" class="py-4 text-sm text-center text-gray-500 animate-pulse">
+                    {{ $t("payment.calculating_couriers") }}
+                  </div>
+
+                  <!-- Pemberitahuan Libur Pengiriman (Tidak Ada Pilihan Kurir) -->
+                  <div
+                    v-else-if="isHolidayShipment"
+                    class="p-5 border border-amber-200 bg-amber-50/70 rounded-2xl animate-fade-in"
+                  >
+                    <div class="flex items-start gap-3">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="w-5 h-5 text-amber-700 shrink-0 mt-0.5"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        stroke-width="2"
+                      >
+                        <path
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
+                        />
+                      </svg>
+                      <div class="space-y-2">
+                        <p class="text-xs font-black tracking-widest text-amber-900 uppercase">
+                          {{ $t("payment.holiday_notice_title") }}
+                        </p>
+                        <p class="text-xs leading-relaxed text-amber-800">
+                          {{ $t("payment.holiday_notice_subtitle") }}
+                        </p>
+                        <ul class="space-y-1.5 text-xs leading-relaxed text-amber-900 list-disc list-inside">
+                          <li>{{ $t("payment.holiday_rule_1") }}</li>
+                          <li>{{ $t("payment.holiday_rule_2") }}</li>
+                          <li>{{ $t("payment.holiday_rule_3") }}</li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div v-else-if="processedShippingRates.length === 0"
+                    class="py-4 text-xs italic text-center text-red-500">
+                    {{ $t("payment.no_courier_available") }}
+                  </div>
+
+                  <div v-else class="space-y-3">
+                    <!-- ... daftar kurir Anda yang sudah ada tetap sama ... -->
                   </div>
                 </div>
               </div>
@@ -21133,6 +21189,28 @@ const { t } = useI18n();
 const router = useRouter();
 const getAxiosConfig = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } });
 
+// Di Bagian 1 (bersama rawShippingRates)
+const isHolidayFromApi = ref(false);
+
+// Di Bagian 2 (Helper Functions)
+const BLOCKED_SHIPMENT_DATES = [
+  "2026-12-25",
+  "2026-12-27",
+  "2026-12-31",
+  "2027-01-01",
+  "2027-01-02",
+  "2027-01-03",
+];
+
+const getTodayWIB = () => {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(new Date());
+};
+
 const {
   cartItems, checkoutCount, bundleDiscountAmount,
   selectedItemIds, clearSelectedCart,
@@ -21232,7 +21310,9 @@ const convertIDRtoActiveCurrency = (idrAmount) => {
 // 3. COMPUTED PROPERTIES LEVEL 1 (TIDAK BERGANTUNG PADA COMPUTED LAIN)
 // ============================================
 const isAuthenticated = computed(() => !!localStorage.getItem("token"));
-const todayDate = computed(() => new Date().toISOString().split("T")[0]);
+// const todayDate = computed(() => new Date().toISOString().split("T")[0]);
+
+const todayDate = computed(() => getTodayWIB());
 
 const checkoutItems = computed(() => {
   const ids = selectedItemIds?.value || selectedItemIds || [];
@@ -21405,11 +21485,55 @@ const destinationInfo = computed(() => {
   };
 });
 
+const effectiveShipmentDate = computed(() => {
+  if (
+    destinationInfo.value?.country?.toLowerCase() === "indonesia" &&
+    deliveryType.value === "scheduled" &&
+    deliveryDate.value
+  ) {
+    return deliveryDate.value;
+  }
+  return getTodayWIB();
+});
+
+const isHolidayShipment = computed(() => {
+  return (
+    isHolidayFromApi.value ||
+    BLOCKED_SHIPMENT_DATES.includes(effectiveShipmentDate.value)
+  );
+});
+
+// const isButtonDisabled = computed(() => {
+//   if (isProcessing.value || cartItems.value.length === 0) return true;
+//   if (isAuthenticated.value && !selectedAddressId.value) return true;
+//   if (!isAuthenticated.value && !isGuestAddressLocked.value) return true;
+//   if (shippingMethod.value === "biteship") {
+//     if (!selectedRate.value) return true;
+//     if (deliveryType.value === "scheduled" && (!deliveryDate.value || !deliveryTime.value)) return true;
+//   }
+//   return false;
+// });
+
+// const processedShippingRates = computed(() => {
+//   if (!rawShippingRates.value || rawShippingRates.value.length === 0) return [];
+//   return rawShippingRates.value.map((rate) => ({
+//     ...rate,
+//     company: rate.provider || rate.company,
+//     type: rate.service_name || rate.type,
+//     duration: rate.etd || rate.duration,
+//     courier_name: rate.provider ? "Global Express" : rate.courier_name,
+//     price: rate.price,
+//     is_disabled: false,
+//     disable_reason: "",
+//   }));
+// });
+
 const isButtonDisabled = computed(() => {
   if (isProcessing.value || cartItems.value.length === 0) return true;
   if (isAuthenticated.value && !selectedAddressId.value) return true;
   if (!isAuthenticated.value && !isGuestAddressLocked.value) return true;
   if (shippingMethod.value === "biteship") {
+    if (isHolidayShipment.value) return true;
     if (!selectedRate.value) return true;
     if (deliveryType.value === "scheduled" && (!deliveryDate.value || !deliveryTime.value)) return true;
   }
@@ -21417,6 +21541,7 @@ const isButtonDisabled = computed(() => {
 });
 
 const processedShippingRates = computed(() => {
+  if (isHolidayShipment.value) return [];
   if (!rawShippingRates.value || rawShippingRates.value.length === 0) return [];
   return rawShippingRates.value.map((rate) => ({
     ...rate,
@@ -21455,10 +21580,52 @@ watch(selectedAddressId, async (newVal) => {
   }
 });
 
+watch([deliveryType, deliveryDate], async () => {
+  isHolidayFromApi.value = false;
+
+  if (BLOCKED_SHIPMENT_DATES.includes(effectiveShipmentDate.value)) {
+    selectedRate.value = null;
+    rawShippingRates.value = [];
+    return;
+  }
+
+  if (rawShippingRates.value.length === 0) {
+    if (isAuthenticated.value && selectedAddressId.value) {
+      await fetchShippingRatesForAuth(selectedAddressId.value);
+    } else if (!isAuthenticated.value && isGuestAddressLocked.value) {
+      await calculateGuestShipping();
+    }
+  }
+});
+
 
 // ============================================
 // 8. METHODS & API CALLS
 // ============================================
+// const calculateGuestShipping = async () => {
+//   if (!isGuestFormValid.value) return;
+//   const ids = selectedItemIds?.value || selectedItemIds;
+//   if (!ids || ids.length === 0) return;
+//   isGuestAddressLocked.value = true;
+//   selectedRate.value = null;
+//   isLoadingRates.value = true;
+//   rawShippingRates.value = [];
+//   try {
+//     const payload = {
+//       is_guest: true,
+//       guest_address: guestForm.value,
+//       cart_items: checkoutItems.value.map(i => ({ product_id: i.product_id, quantity: i.quantity })),
+//     };
+//     const res = await axios.post(`${BASE_URL}/shipping/rates`, payload);
+//     rawShippingRates.value = res.data?.data || res.data?.rates || res.data?.pricing || [];
+//   } catch (error) {
+//     Swal.fire("Error", "Gagal menghitung ongkos kirim untuk lokasi ini.", "error");
+//     isGuestAddressLocked.value = false;
+//   } finally {
+//     isLoadingRates.value = false;
+//   }
+// };
+
 const calculateGuestShipping = async () => {
   if (!isGuestFormValid.value) return;
   const ids = selectedItemIds?.value || selectedItemIds;
@@ -21467,14 +21634,25 @@ const calculateGuestShipping = async () => {
   selectedRate.value = null;
   isLoadingRates.value = true;
   rawShippingRates.value = [];
+  isHolidayFromApi.value = false;
   try {
     const payload = {
       is_guest: true,
       guest_address: guestForm.value,
-      cart_items: checkoutItems.value.map(i => ({ product_id: i.product_id, quantity: i.quantity })),
+      cart_items: checkoutItems.value.map((i) => ({
+        product_id: i.product_id,
+        quantity: i.quantity,
+      })),
+      delivery_type: deliveryType.value,
+      delivery_date: deliveryType.value === "scheduled" ? deliveryDate.value : null,
     };
     const res = await axios.post(`${BASE_URL}/shipping/rates`, payload);
-    rawShippingRates.value = res.data?.data || res.data?.rates || res.data?.pricing || [];
+    if (res.data?.is_holiday) {
+      isHolidayFromApi.value = true;
+      rawShippingRates.value = [];
+    } else {
+      rawShippingRates.value = res.data?.data || res.data?.rates || res.data?.pricing || [];
+    }
   } catch (error) {
     Swal.fire("Error", "Gagal menghitung ongkos kirim untuk lokasi ini.", "error");
     isGuestAddressLocked.value = false;
@@ -21483,15 +21661,46 @@ const calculateGuestShipping = async () => {
   }
 };
 
+// const fetchShippingRatesForAuth = async (addressId) => {
+//   const ids = selectedItemIds?.value || selectedItemIds;
+//   if (!ids || ids.length === 0) return;
+//   selectedRate.value = null;
+//   isLoadingRates.value = true;
+//   rawShippingRates.value = [];
+//   try {
+//     const res = await axios.post(`${BASE_URL}/shipping/rates`, { address_id: addressId, cart_ids: ids }, getAxiosConfig());
+//     rawShippingRates.value = res.data?.data || res.data?.rates || res.data?.pricing || [];
+//   } catch (error) {
+//     if (error.response?.status === 401) return router.push("/login");
+//   } finally {
+//     isLoadingRates.value = false;
+//   }
+// };
+
 const fetchShippingRatesForAuth = async (addressId) => {
   const ids = selectedItemIds?.value || selectedItemIds;
   if (!ids || ids.length === 0) return;
   selectedRate.value = null;
   isLoadingRates.value = true;
   rawShippingRates.value = [];
+  isHolidayFromApi.value = false;
   try {
-    const res = await axios.post(`${BASE_URL}/shipping/rates`, { address_id: addressId, cart_ids: ids }, getAxiosConfig());
-    rawShippingRates.value = res.data?.data || res.data?.rates || res.data?.pricing || [];
+    const res = await axios.post(
+      `${BASE_URL}/shipping/rates`,
+      {
+        address_id: addressId,
+        cart_ids: ids,
+        delivery_type: deliveryType.value,
+        delivery_date: deliveryType.value === "scheduled" ? deliveryDate.value : null,
+      },
+      getAxiosConfig()
+    );
+    if (res.data?.is_holiday) {
+      isHolidayFromApi.value = true;
+      rawShippingRates.value = [];
+    } else {
+      rawShippingRates.value = res.data?.data || res.data?.rates || res.data?.pricing || [];
+    }
   } catch (error) {
     if (error.response?.status === 401) return router.push("/login");
   } finally {
@@ -21668,8 +21877,13 @@ onMounted(async () => {
     const ids = selectedItemIds?.value || selectedItemIds || [];
     if (ids.length === 0) router.push(`/cart`);
     else {
-      const now = new Date(); now.setHours(now.getHours() + 1);
-      deliveryDate.value = now.toISOString().split("T")[0];
+      // const now = new Date(); now.setHours(now.getHours() + 1);
+      // deliveryDate.value = now.toISOString().split("T")[0];
+      // deliveryTime.value = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+
+      const now = new Date();
+      now.setHours(now.getHours() + 1);
+      deliveryDate.value = getTodayWIB();
       deliveryTime.value = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
     }
   } catch (error) {

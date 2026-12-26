@@ -640,7 +640,12 @@
     "save_address": "Save Address",
     "max_exchange" : "Maximum redemption: 5,000 points per order.",
     "privilege" : "Enjoy your exclusive tier benefits and unlock a",
-    "privilege2" : "% discount on your total order."
+    "privilege2" : "% discount on your total order.",
+    "holiday_notice_title": "Holiday Shipping Schedule Notice",
+    "holiday_notice_subtitle": "Courier options are unavailable for the selected date due to our holiday schedule:",
+    "holiday_rule_1": "The last shipment date before the holiday is December 30, 2026.",
+    "holiday_rule_2": "There are no shipments on December 25 & 27, 2026, and from December 31, 2026 to January 3, 2027.",
+    "holiday_rule_3": "Shipping resumes on January 4, 2027."
   },
   "product_detail": {
     "loading_solher": "Loading Solher piece...",
