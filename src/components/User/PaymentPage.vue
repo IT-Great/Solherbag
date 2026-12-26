@@ -20877,7 +20877,34 @@ onUnmounted(() => {
                   </div>
 
                   <div v-else class="space-y-3">
-                    <!-- ... daftar kurir Anda yang sudah ada tetap sama ... -->
+                    <label v-for="(rate, idx) in processedShippingRates" :key="idx" :class="[
+                      rate.is_disabled ? 'opacity-40 bg-gray-100 border-gray-200 pointer-events-none select-none' :
+                        (selectedRate?.company === rate.company && selectedRate?.type === rate.type) ? 'border-black bg-gray-50 shadow-sm' : 'border-gray-200 hover:bg-gray-50 cursor-pointer transition-all'
+                    ]" class="relative flex flex-col p-4 border rounded-xl">
+                      <div class="flex items-center w-full">
+                        <input type="radio" :value="rate" v-model="selectedRate" :disabled="rate.is_disabled"
+                          class="w-4 h-4 text-black border-gray-300 focus:ring-black disabled:opacity-50" />
+                        <div class="flex items-center flex-grow gap-4 ml-4">
+                          <div
+                            class="flex items-center justify-center w-12 h-12 overflow-hidden bg-white border border-gray-100 rounded-lg shrink-0">
+                            <img v-show="!imageErrors[rate.company]" v-if="getCourierLogo(rate.company)"
+                              :src="getCourierLogo(rate.company)" :alt="rate.company"
+                              class="object-contain w-full h-full p-1" @error="handleImageError(rate.company)" />
+                            <span v-show="imageErrors[rate.company] || !getCourierLogo(rate.company)"
+                              class="text-xs font-black text-gray-300">{{ rate.company.toUpperCase() }}</span>
+                          </div>
+                          <div>
+                            <p class="text-sm font-bold tracking-wide text-gray-800 uppercase">{{ rate.company }} - {{
+                              rate.type.replace("_", " ") }}</p>
+                            <p class="text-gray-500 text-[10px] mt-0.5">{{ rate.courier_name }} ({{ rate.duration }})
+                            </p>
+                          </div>
+                        </div>
+                        <p class="text-sm font-black text-black">
+                          {{ formatCurrencyDisplay(convertIDRtoActiveCurrency(rate.price)) }}
+                        </p>
+                      </div>
+                    </label>
                   </div>
                 </div>
               </div>
