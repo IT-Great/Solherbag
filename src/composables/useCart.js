@@ -726,26 +726,50 @@ export function useCart() {
 
     let realId = res.data.cart_id || res.data.id || res.data.data?.id;
 
+    // if (realId) {
+    //   const alreadyInList = cartItems.value.find((i) => i.id === realId);
+    //   if (alreadyInList) {
+    //     alreadyInList.quantity = res.data.quantity || res.data.data?.quantity || quantity;
+    //     alreadyInList.gross_amount = alreadyInList.quantity * unitPrice;
+    //     alreadyInList.isSyncing = false;
+    //     alreadyInList.isCreating = false;
+    //   } else {
+    //     cartItems.value.unshift({
+    //       id: realId,
+    //       product_id: product.id,
+    //       quantity,
+    //       gross_amount: unitPrice * quantity,
+    //       color: normalizedColor,
+    //       isSyncing: false,
+    //       isCreating: false,
+    //       product,
+    //     });
+    //   }
+    // } 
+
+    const finalQty = Number(res.data.quantity ?? res.data.data?.quantity ?? quantity);
+
     if (realId) {
       const alreadyInList = cartItems.value.find((i) => i.id === realId);
       if (alreadyInList) {
-        alreadyInList.quantity = res.data.quantity || res.data.data?.quantity || quantity;
-        alreadyInList.gross_amount = alreadyInList.quantity * unitPrice;
+        alreadyInList.quantity = finalQty;
+        alreadyInList.gross_amount = finalQty * unitPrice;
         alreadyInList.isSyncing = false;
         alreadyInList.isCreating = false;
       } else {
         cartItems.value.unshift({
           id: realId,
           product_id: product.id,
-          quantity,
-          gross_amount: unitPrice * quantity,
+          quantity: finalQty,
+          gross_amount: finalQty * unitPrice,
           color: normalizedColor,
           isSyncing: false,
           isCreating: false,
           product,
         });
       }
-    } else {
+    }
+    else {
       // Fallback jika response API tidak menyertakan cart_id langsung
       await fetchCarts();
       const matched =
