@@ -655,6 +655,117 @@ export function useCart() {
     }
   };
 
+  const handleBuyNow = async ({ product, quantity = 1, color = null }) => {
+    const normalizedColor = color || null;
+    const token = localStorage.getItem("token");
+    const unitPrice = getActivePrice(product, localCurrency.value);
+
+    const existingItem = cartItems.value.find(
+      (item) =>
+        item.product_id === product.id &&
+        (item.color || null) === normalizedColor &&
+        !String(item.id).startsWith("temp_")
+    );
+
+    // 1. Mode Guest (Simpan langsung ke LocalStorage)
+    if (!token) {
+      if (existingItem) {
+        const nextQty = Math.min(product.stock, existingItem.quantity + quantity);
+        existingItem.quantity = nextQty;
+        existingItem.gross_amount = nextQty * unitPrice;
+        existingItem.isSyncing = false;
+        saveGuestCart(cartItems.value);
+        selectedItemIds.value = [existingItem.id];
+        return existingItem.id;
+      }
+
+      const guestId = "guest_" + Date.now();
+      const newItem = {
+        id: guestId,
+        product_id: product.id,
+        quantity,
+        gross_amount: unitPrice * quantity,
+        color: normalizedColor,
+        isSyncing: false,
+        isCreating: false,
+        product,
+      };
+      cartItems.value.unshift(newItem);
+      saveGuestCart(cartItems.value);
+      selectedItemIds.value = [guestId];
+      return guestId;
+    }
+
+    // 2. Mode Login: Jika item sudah ada, langsung PUT ke DB tanpa debounce
+    if (existingItem) {
+      const nextQty = Math.min(product.stock, existingItem.quantity + quantity);
+      if (debounceTimers.has(existingItem.id)) {
+        clearTimeout(debounceTimers.get(existingItem.id));
+        debounceTimers.delete(existingItem.id);
+      }
+
+      await axios.put(
+        `${BASE_URL}/carts/${existingItem.id}`,
+        { quantity: nextQty },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      existingItem.quantity = nextQty;
+      existingItem.gross_amount = nextQty * unitPrice;
+      existingItem.isSyncing = false;
+      selectedItemIds.value = [existingItem.id];
+      return existingItem.id;
+    }
+
+    // 3. Mode Login: Item baru, tunggu POST /carts selesai agar dapat ID asli DB
+    const res = await axios.post(
+      `${BASE_URL}/carts`,
+      { product_id: product.id, quantity, color: normalizedColor },
+      { headers: { Authorization: `Bearer ${token}` } }
+    );
+
+    let realId = res.data.cart_id || res.data.id || res.data.data?.id;
+
+    if (realId) {
+      const alreadyInList = cartItems.value.find((i) => i.id === realId);
+      if (alreadyInList) {
+        alreadyInList.quantity = res.data.quantity || res.data.data?.quantity || quantity;
+        alreadyInList.gross_amount = alreadyInList.quantity * unitPrice;
+        alreadyInList.isSyncing = false;
+        alreadyInList.isCreating = false;
+      } else {
+        cartItems.value.unshift({
+          id: realId,
+          product_id: product.id,
+          quantity,
+          gross_amount: unitPrice * quantity,
+          color: normalizedColor,
+          isSyncing: false,
+          isCreating: false,
+          product,
+        });
+      }
+    } else {
+      // Fallback jika response API tidak menyertakan cart_id langsung
+      await fetchCarts();
+      const matched =
+        cartItems.value.find(
+          (i) =>
+            i.product_id === product.id &&
+            (i.color || null) === normalizedColor
+        ) || cartItems.value.find((i) => i.product_id === product.id);
+      realId = matched?.id;
+    }
+
+    if (!realId) {
+      throw new Error("Gagal mendapatkan ID keranjang dari server.");
+    }
+
+    // Pilih HANYA item yang di-Buy Now untuk dibawa ke PaymentPage
+    selectedItemIds.value = [realId];
+    return realId;
+  };
+
   const handleQtyChange = (item, newQty) => {
     if (newQty < 1) newQty = 1;
     if (newQty > item.product.stock) {
@@ -716,7 +827,7 @@ export function useCart() {
   };
 
   return {
-    cartItems, bundleDiscountAmount, fomoAlerts, cartCount, checkoutCount, checkoutTotalAmount, selectedItemIds, isAllSelected, triggerCurrencyUpdate, localCurrency, fetchCarts, handleOptimisticAdd, handleQtyChange, handleOptimisticDelete, clearSelectedCart,
+    cartItems, bundleDiscountAmount, fomoAlerts, cartCount, checkoutCount, checkoutTotalAmount, selectedItemIds, isAllSelected, triggerCurrencyUpdate, localCurrency, fetchCarts, handleOptimisticAdd, handleBuyNow, handleQtyChange, handleOptimisticDelete, clearSelectedCart,
     handleQtyInput: (item) => { if (item.quantity === null || item.quantity === "") return; handleQtyChange(item, item.quantity); },
   };
 }

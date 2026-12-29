@@ -7658,6 +7658,8 @@ import { useI18n } from "vue-i18n";
 const { t, locale } = useI18n();
 const { handleOptimisticAdd, selectedItemIds, fetchCarts, cartItems } = useCart();
 
+const { handleBuyNow } = useCart();
+
 const route = useRoute();
 const router = useRouter();
 const product = ref(null);
@@ -8571,6 +8573,76 @@ const handleAction = async (type) => {
     return;
   }
 
+  // try {
+  //   if (type === "buy") {
+  //     Swal.fire({
+  //       title: "Preparing Order...",
+  //       allowOutsideClick: false,
+  //       didOpen: () => Swal.showLoading(),
+  //     });
+
+  //     const payloadData = {
+  //       product: {
+  //         ...product.value,
+  //         discount_price: getDiscountStatus(product.value).active
+  //           ? product.value.discount_price
+  //           : null,
+  //       },
+  //       cartId: null,
+  //       quantity: selectedQuantity.value,
+  //       color:
+  //         selectedInternalColor.value || extractColorNameForDisplay(product.value),
+  //     };
+
+  //     // handleOptimisticAdd(payloadData, () => {
+  //     //   selectedItemIds.value = [];
+  //     //   Swal.close();
+  //     //   router.push(`/payment`);
+  //     // });
+
+  //     handleOptimisticAdd(payloadData, async (addedItem) => {
+  //       const directId =
+  //         typeof addedItem === "object" && addedItem !== null
+  //           ? addedItem.id
+  //           : addedItem;
+
+  //       // Jika callback tidak mengembalikan ID, sinkronkan cart agar mendapat ID terbaru
+  //       if (!directId && isAuthenticated) {
+  //         await fetchCarts();
+  //       }
+
+  //       const targetColor = payloadData.color;
+  //       const matchedItem =
+  //         cartItems.value.find((item) => item.id === directId) ||
+  //         cartItems.value.find(
+  //           (item) =>
+  //             item.product_id === product.value.id &&
+  //             (item.color || null) === (targetColor || null)
+  //         ) ||
+  //         cartItems.value.find((item) => item.product_id === product.value.id);
+
+  //       const targetId = directId ?? matchedItem?.id;
+
+  //       if (targetId) {
+  //         // Pilih hanya item "Buy It Now" agar langsung diproses di PaymentPage
+  //         selectedItemIds.value = [targetId];
+  //         Swal.close();
+  //         router.push(`/payment`);
+  //       } else {
+  //         Swal.close();
+  //         Swal.fire(
+  //           "Error",
+  //           "Gagal menyiapkan item untuk checkout. Silakan coba lagi.",
+  //           "error"
+  //         );
+  //       }
+  //     });
+  //   }
+  // } catch (error) {
+  //   Swal.close();
+  //   Swal.fire("Error", error.response?.data?.message || "Action failed", "error");
+  // }
+
   try {
     if (type === "buy") {
       Swal.fire({
@@ -8579,28 +8651,28 @@ const handleAction = async (type) => {
         didOpen: () => Swal.showLoading(),
       });
 
-      const payloadData = {
+      await handleBuyNow({
         product: {
           ...product.value,
           discount_price: getDiscountStatus(product.value).active
             ? product.value.discount_price
             : null,
         },
-        cartId: null,
         quantity: selectedQuantity.value,
         color:
           selectedInternalColor.value || extractColorNameForDisplay(product.value),
-      };
-
-      handleOptimisticAdd(payloadData, () => {
-        selectedItemIds.value = [];
-        Swal.close();
-        router.push(`/payment`);
       });
+
+      Swal.close();
+      router.push(`/payment`);
     }
   } catch (error) {
     Swal.close();
-    Swal.fire("Error", error.response?.data?.message || "Action failed", "error");
+    Swal.fire(
+      "Error",
+      error.response?.data?.message || error.message || "Action failed",
+      "error"
+    );
   }
 };
 
